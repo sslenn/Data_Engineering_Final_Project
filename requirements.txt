@@ -1,0 +1,9 @@
+# Core pipeline dependencies (installed into Airflow image on Python 3.11)
+pyspark==3.5.5
+requests==2.32.3
+pandas==2.2.3
+pyarrow==18.1.0
+openpyxl==3.1.5
+PyYAML==6.0.2
+psycopg2-binary==2.9.10
+SQLAlchemy==1.4.54

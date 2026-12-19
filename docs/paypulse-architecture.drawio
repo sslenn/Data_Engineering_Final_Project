@@ -1,0 +1,448 @@
+<mxfile host="65bd71144e">
+    <diagram id="page-architecture" name="1. System Architecture">
+        <mxGraphModel dx="1558" dy="3310" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1780" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title-banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" value="PayPulse — Digital Banking &amp; Payment Trends Warehouse&#xa;End-to-End Automated ETL Pipeline &amp; Data Warehouse Architecture" vertex="1">
+                    <mxGeometry height="70" width="1520" x="51.5" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="docker-env" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=2;dashed=1;dashPattern=8 4;fontColor=#334155;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingLeft=16;spacingTop=8;" value="Docker Compose Environment (Local / Single-Node Deployment)" vertex="1">
+                    <mxGeometry height="790" width="977" x="323" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-sources" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#312E81;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=10;" value="1. PUBLIC DATA SOURCES" vertex="1">
+                    <mxGeometry height="580" width="260" x="40" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="src-fed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;U.S. Federal Reserve&lt;/b&gt;&lt;/div&gt;&lt;b&gt;&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;(FRB Payment Studies)&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;• CSV / Bulk Downloads&lt;br&gt;• Cash, Card, ACH, Check" vertex="1">
+                    <mxGeometry height="110" width="220" x="60" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="src-wb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;&lt;b&gt;World Bank Open Data&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;&lt;b&gt;(Global Findex &amp;amp; Macro API)&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;• REST API (JSON)&lt;/span&gt;&lt;/div&gt;• Digital Adoption &amp;amp; Inflation" vertex="1">
+                    <mxGeometry height="110" width="220" x="65" y="747.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="src-cb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="&lt;b&gt;Central Banks (BIS / ECB)&lt;br&gt;(Payment Statistics)&lt;/b&gt;&lt;br&gt;• Public CSV / SDMX API&lt;br&gt;• Cross-Country Payment Volumes" vertex="1">
+                    <mxGeometry height="110" width="220" x="60" y="890" as="geometry"/>
+                </mxCell>
+                <mxCell id="src-note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;fontSize=11;align=center;" value="Raw data has mixed formats,&#xa;messy codes &amp; missing values" vertex="1">
+                    <mxGeometry height="60" width="210" x="65" y="1025" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2;fontColor=#065F46;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=10;" value="2. INGESTION &amp; ORCHESTRATION" vertex="1">
+                    <mxGeometry height="580" width="270" x="370" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-airflow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;fontColor=#064E3B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="Apache Airflow&#xa;(Orchestrator)&#xa;• Scheduled ETL DAGs&#xa;• Task Dependencies&#xa;• Automatic Retries &amp; Error Logs" vertex="1">
+                    <mxGeometry height="120" width="230" x="390" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-python" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="Python Ingestion Scripts&#xa;• Automated CSV Downloaders&#xa;• REST API Pulls (requests)&#xa;• Schema &amp; File Integrity Check" vertex="1">
+                    <mxGeometry height="115" width="230" x="390" y="745" as="geometry"/>
+                </mxCell>
+                <mxCell id="store-raw" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;fontSize=12;fontStyle=1;" value="Raw Data Landing Zone&#xa;(data/raw/)&#xa;CSV &amp; JSON Snapshots" vertex="1">
+                    <mxGeometry height="100" width="180" x="415" y="915" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-spark" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#F97316;strokeWidth=2;fontColor=#9A3412;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=10;" value="3. CLEANING &amp; PROCESSING" vertex="1">
+                    <mxGeometry height="580" width="270" x="670" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-spark" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontColor=#1E293B;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="Apache Spark (PySpark)&#xa;Distributed Transformation&#xa;• Fix missing values &amp; nulls&#xa;• Remove invalid / corrupt rows&#xa;• Standardize country &amp; date keys&#xa;• Deduplicate records" vertex="1">
+                    <mxGeometry height="145" width="230" x="690" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-channels" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#F97316;strokeWidth=1.5;fontColor=#7C2D12;fontSize=12;align=left;spacingLeft=12;spacingRight=8;" value="Channel Standardization&#xa;Map raw types → 4 Channels:&#xa;1. Cash&#xa;2. Card&#xa;3. Electronic Transfer&#xa;4. Mobile" vertex="1">
+                    <mxGeometry height="125" width="230" x="690" y="755" as="geometry"/>
+                </mxCell>
+                <mxCell id="store-parquet" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FED7AA;strokeColor=#EA580C;strokeWidth=1.5;fontColor=#7C2D12;fontSize=12;fontStyle=1;" value="Curated Staging Zone&#xa;(data/processed/)&#xa;Apache Parquet Files" vertex="1">
+                    <mxGeometry height="100" width="180" x="715" y="915" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-dwh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=10;" value="4. DATA WAREHOUSE (PostgreSQL)" vertex="1">
+                    <mxGeometry height="580" width="270" x="970" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-star" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=11.5;align=left;spacingLeft=14;spacingTop=14;" value="PostgreSQL Star Schema&#xa;• fact_payments (Year Partitioned)&#xa;• dim_payment_method&#xa;• dim_country (SCD Type 2 History)&#xa;• dim_date&#xa;• dim_economic_event" vertex="1">
+                    <mxGeometry height="175" width="230" x="990" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-views" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;align=left;spacingLeft=12;spacingRight=8;" value="Analytical SQL Summary Views&#xa;• vw_cash_vs_digital_share&#xa;  (Cash replacement speed)&#xa;• vw_channel_growth_yoy&#xa;  (Fastest-growing methods)&#xa;• vw_economic_event_shifts&#xa;  (COVID-19 &amp; inflation impact)" vertex="1">
+                    <mxGeometry height="165" width="230" x="990" y="815" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-dq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1;fontColor=#334155;fontSize=11;align=center;" value="Data Quality &amp; Audit Logs&#xa;Row counts, rejected records,&#xa;pipeline run status" vertex="1">
+                    <mxGeometry height="65" width="230" x="990" y="1015" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone-bi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;fontColor=#581C87;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=10;" value="5. BI &amp; INSIGHTS" vertex="1">
+                    <mxGeometry height="580" width="260" x="1300" y="530" as="geometry"/>
+                </mxCell>
+                <mxCell id="comp-bi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9333EA;strokeColor=#6B21A8;strokeWidth=2;fontColor=#FFFFFF;fontSize=13;fontStyle=1;align=center;" value="Power BI / Looker Studio&#xa;Payment Trends Dashboard" vertex="1">
+                    <mxGeometry height="70" width="220" x="1320" y="595" as="geometry"/>
+                </mxCell>
+                <mxCell id="bi-q1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;align=left;spacingLeft=10;" value="Q1: Cash Replacement Speed&#xa;Cash vs. Digital share trend&#xa;across countries &amp; years" vertex="1">
+                    <mxGeometry height="80" width="220" x="1320" y="700" as="geometry"/>
+                </mxCell>
+                <mxCell id="bi-q2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;align=left;spacingLeft=10;" value="Q2: Fastest-Growing Channels&#xa;YoY &amp; CAGR comparison of&#xa;Card, Mobile &amp; Electronic" vertex="1">
+                    <mxGeometry height="80" width="220" x="1320" y="805" as="geometry"/>
+                </mxCell>
+                <mxCell id="bi-q3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;align=left;spacingLeft=10;" value="Q3: Economic Event Shifts&#xa;Payment behavior before, during&#xa;&amp; after COVID-19 and Inflation" vertex="1">
+                    <mxGeometry height="80" width="220" x="1320" y="910" as="geometry"/>
+                </mxCell>
+                <mxCell id="airflow-bus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#047857;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;" value="Airflow Orchestration Control Plane (Triggers Ingestion → Spark Cleaning → Warehouse Load → SQL View Refresh)" vertex="1">
+                    <mxGeometry height="45" width="870" x="353" y="1150" as="geometry"/>
+                </mxCell>
+                <mxCell id="tech-bar" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#1E293B;fontSize=13;fontStyle=1;align=center;verticalAlign=top;spacingTop=14;" value="Tech Stack:  Python  |  Apache Airflow  |  Apache Spark (PySpark)  |  Apache Parquet  |  PostgreSQL (Star Schema + Year Partitioning)  |  Docker  |  Power BI / Looker" vertex="1">
+                    <mxGeometry height="470" width="1520" x="28" y="1280" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-objective" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=center;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;b style=&quot;font-size: 14px; color: rgb(49, 46, 129);&quot;&gt;1. PROJECT OBJECTIVE&lt;/b&gt;&lt;div&gt;&lt;font color=&quot;#312e81&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#312e81&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;/font&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Build an automated &lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Batch ETL Pipeline&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt; and &lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Data Warehouse&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt; that collects messy public payment &amp;amp; economic datasets from 3 global sources (&lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;U.S. Federal Reserve, World Bank, BIS/ECB&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;), cleans &amp;amp; standardizes them into 4 channels (&lt;/span&gt;&lt;i style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Cash, Card, Electronic Transfer, Mobile&lt;/i&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;), and powers an interactive trends dashboard.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;b style=&quot;color: rgb(49, 46, 129);&quot;&gt;3 Core Business Questions Answered:&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;• &lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Cash Replacement Speed:&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt; How fast are digital payments replacing physical cash?&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;• &lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Fastest-Growing Channels:&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt; Which method (Card, E-Transfer, Mobile) grows fastest?&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;• &lt;/span&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt;Economic Event Shifts:&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(30, 41, 59), rgb(195, 204, 220));&quot;&gt; How did habits shift during COVID-19 &amp;amp; inflation?&lt;/span&gt;&lt;/div&gt;&lt;br&gt;&lt;b style=&quot;color: rgb(100, 116, 139);&quot;&gt;Processing Mode:&lt;/b&gt; Scheduled &lt;b&gt;Batch Processing&lt;/b&gt; (No real-time streaming, no ML/fraud models, single-node Docker).&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="365" width="490" x="50" y="1360" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-used" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;background-color: transparent; font-size: 14px; color: rgb(30, 58, 138);&quot;&gt;2. WHAT IS BEING USED (TECH STACK)&lt;/b&gt;&lt;/div&gt;&lt;br&gt;• &lt;b&gt;Python:&lt;/b&gt; Automated CSV downloads, REST API pulls, PySpark jobs &amp;amp; Airflow DAG scripts.&lt;br&gt;&lt;br&gt;• &lt;b&gt;Apache Airflow:&lt;/b&gt; Scheduled batch orchestration, task dependencies, automatic retries &amp;amp; error logging.&lt;br&gt;&lt;br&gt;• &lt;b&gt;Apache Spark (PySpark):&lt;/b&gt; Distributed batch cleaning, fixing nulls, dropping invalid rows &amp;amp; mapping 4 channels.&lt;br&gt;&lt;br&gt;• &lt;b&gt;Apache Parquet:&lt;/b&gt; Compressed columnar staging format between Spark &amp;amp; PostgreSQL.&lt;br&gt;&lt;br&gt;• &lt;b&gt;PostgreSQL:&lt;/b&gt; Star Schema warehouse (year-partitioned Fact + SCD Type 2 Dimensions) &amp;amp; SQL Summary Views.&lt;br&gt;&lt;br&gt;• &lt;b&gt;Docker / Compose:&lt;/b&gt; Containerized setup for Airflow, Spark &amp;amp; PostgreSQL.&lt;br&gt;&lt;br&gt;• &lt;b&gt;Power BI / Looker:&lt;/b&gt; Interactive Payment Trends Dashboard." vertex="1">
+                    <mxGeometry height="365" width="510" x="555" y="1360" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-outcomes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;background-color: transparent; font-size: 14px; color: rgb(6, 95, 70);&quot;&gt;3. ARCHITECTURE PATTERNS &amp;amp; OUTCOMES&lt;/b&gt;&lt;/div&gt;&lt;br&gt;&lt;b style=&quot;color: rgb(6, 95, 70);&quot;&gt;Data Engineering Patterns:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Medallion Zones:&lt;/b&gt; Raw (CSV/JSON) → Curated (Parquet) → Warehouse (Star Schema) → BI Views.&lt;br&gt;• &lt;b&gt;Data Quality Gates:&lt;/b&gt; Automated validation checks &amp;amp; quarantine for corrupt/missing records.&lt;br&gt;• &lt;b&gt;Performance &amp;amp; History:&lt;/b&gt; Year partitioning on facts + SCD Type 2 history on countries.&lt;br&gt;&lt;br&gt;&lt;b style=&quot;color: rgb(6, 95, 70);&quot;&gt;Key Lessons &amp;amp; Deliverables:&lt;/b&gt;&lt;br&gt;• Reconciling messy multi-source public data into one unified schema.&lt;br&gt;• Building reliable, fault-tolerant scheduled ETL pipelines.&lt;br&gt;• Designing analytical Star Schemas &amp;amp; SQL views for fast BI reporting." vertex="1">
+                    <mxGeometry height="365" width="445" x="1080" y="1360" as="geometry"/>
+                </mxCell>
+                <mxCell id="overview-bar" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#1E293B;fontSize=13;fontStyle=1;align=center;verticalAlign=top;spacingTop=14;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Project Overview — What Is PayPulse?, The Problem &amp;amp; The Solution&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="365" width="1520" x="51.5" y="-85" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-what-is" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px; color: rgb(49, 46, 129);&quot;&gt;WHAT IS PAYPULSE?&lt;/b&gt;&lt;/div&gt;&lt;br&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;b&gt;PayPulse&lt;/b&gt; is an automated &lt;b&gt;Batch ETL Pipeline&lt;/b&gt; and &lt;b&gt;Data Warehouse&lt;/b&gt; that tracks and compares how the world is shifting from physical cash to digital payments (&lt;i&gt;cards, electronic transfers, and mobile payments&lt;/i&gt;) over time.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="220" width="420" x="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-problem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px; color: rgb(153, 27, 27);&quot;&gt;THE PROBLEM&lt;/b&gt;&lt;/div&gt;&lt;br&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;People are rapidly moving from cash to digital payments, but public payment data is scattered across different institutions (&lt;b&gt;Federal Reserve, World Bank, BIS/ECB&lt;/b&gt;) with &lt;b&gt;inconsistent formats (CSV vs. API), messy labels, and missing values&lt;/b&gt; — making it hard to compare payment methods across countries or see how economic shocks change spending habits.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="220" width="460" x="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="box-solution" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;align=left;verticalAlign=top;spacingLeft=16;spacingRight=14;spacingTop=14;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px; color: rgb(6, 95, 70);&quot;&gt;THE SOLUTION&lt;/b&gt;&lt;/div&gt;&lt;br&gt;Build an end-to-end automated pipeline (in &lt;b&gt;Docker&lt;/b&gt;) that:&lt;br&gt;&lt;br&gt;&lt;b&gt;1. Collects&lt;/b&gt; raw payment and economic data automatically using &lt;b&gt;Python &amp;amp; Apache Airflow&lt;/b&gt;.&lt;br&gt;&lt;b&gt;2. Cleans &amp;amp; Standardizes&lt;/b&gt; messy records with &lt;b&gt;Apache Spark (PySpark)&lt;/b&gt; into &lt;b&gt;4 unified channels&lt;/b&gt; (&lt;i&gt;Cash, Card, Electronic Transfer, Mobile&lt;/i&gt;) stored as &lt;b&gt;Parquet&lt;/b&gt;.&lt;br&gt;&lt;b&gt;3. Organizes&lt;/b&gt; everything in a &lt;b&gt;PostgreSQL Star Schema&lt;/b&gt; (with year partitioning &amp;amp; history tracking) plus ready-to-use &lt;b&gt;SQL Summary Views&lt;/b&gt;.&lt;br&gt;&lt;b&gt;4. Visualizes&lt;/b&gt; trends in &lt;b&gt;Power BI / Looker&lt;/b&gt; to answer 3 key questions: &lt;i&gt;cash replacement speed, fastest-growing payment methods, and shifts during COVID-19 and inflation&lt;/i&gt;." vertex="1">
+                    <mxGeometry height="230" width="565" x="990" y="-10" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="src-fed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="comp-python">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="src-wb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="comp-python">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="src-cb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="comp-python">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="comp-airflow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#065F46;" target="comp-python" value="Triggers">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="comp-python" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#065F46;" target="store-raw" value="Write Raw">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="store-raw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#9A3412;" target="comp-spark" value="Read CSV / JSON">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="655" y="965"/>
+                            <mxPoint x="655" y="658"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="comp-spark" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;" target="comp-channels">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="comp-channels" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#9A3412;" target="store-parquet" value="Write Parquet">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="store-parquet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1E3A8A;" target="comp-star" value="JDBC / Bulk Load">
+                    <mxGeometry relative="1" x="0.0209" y="-5" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="955" y="965"/>
+                            <mxPoint x="955" y="678"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="comp-star" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1E3A8A;" target="comp-views" value="SQL Queries">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="comp-views" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#581C87;" target="comp-bi" value="DirectQuery / Import">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1280" y="898"/>
+                            <mxPoint x="1280" y="630"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="comp-bi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=1.5;endArrow=block;endFill=1;" target="bi-q1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1" edge="1" parent="1" source="airflow-bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" target="zone-ingest">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2" edge="1" parent="1" source="airflow-bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" target="zone-spark">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3" edge="1" parent="1" source="airflow-bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" target="zone-dwh">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="page-star-schema" name="2. Star Schema (PostgreSQL)">
+        <mxGraphModel dx="1475" dy="1448" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s-title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;" value="PayPulse — PostgreSQL Data Warehouse Star Schema&#xa;Year-Partitioned Fact Table, Dimension Tables (with History) &amp; Analytical SQL Views" vertex="1">
+                    <mxGeometry height="65" width="1420" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="fact-payments" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1D4ED8;strokeColor=#1E3A8A;fontColor=#FFFFFF;fontSize=13;" value="fact_payments (PARTITION BY RANGE (year))" vertex="1">
+                    <mxGeometry height="314" width="350" x="535" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-1" parent="fact-payments" style="text;strokeColor=none;fillColor=#EFF6FF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" value="PK  payment_fact_id  BIGINT" vertex="1">
+                    <mxGeometry height="28" width="350" y="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-2" parent="fact-payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="FK  date_key  INT  → dim_date" vertex="1">
+                    <mxGeometry height="28" width="350" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-3" parent="fact-payments" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="FK  country_key  INT  → dim_country" vertex="1">
+                    <mxGeometry height="28" width="350" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-4" parent="fact-payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="FK  method_key  INT  → dim_payment_method" vertex="1">
+                    <mxGeometry height="28" width="350" y="118" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-5" parent="fact-payments" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="FK  event_key  INT  → dim_economic_event (nullable)" vertex="1">
+                    <mxGeometry height="28" width="350" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-6" parent="fact-payments" style="text;strokeColor=none;fillColor=#DBEAFE;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#1D4ED8;" value="PK* year  INT  (Partition Key: 2015..2026+)" vertex="1">
+                    <mxGeometry height="28" width="350" y="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-7" parent="fact-payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    transaction_volume  NUMERIC(18,2)" vertex="1">
+                    <mxGeometry height="28" width="350" y="202" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-8" parent="fact-payments" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    transaction_value_usd  NUMERIC(18,2)" vertex="1">
+                    <mxGeometry height="28" width="350" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-9" parent="fact-payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    channel_share_pct  NUMERIC(6,3)" vertex="1">
+                    <mxGeometry height="28" width="350" y="258" as="geometry"/>
+                </mxCell>
+                <mxCell id="fp-10" parent="fact-payments" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#475569;" value="    source_name VARCHAR  |  loaded_at TIMESTAMP" vertex="1">
+                    <mxGeometry height="28" width="350" y="286" as="geometry"/>
+                </mxCell>
+                <mxCell id="dim-method" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#059669;strokeColor=#065F46;fontColor=#FFFFFF;fontSize=13;" value="dim_payment_method" vertex="1">
+                    <mxGeometry height="172" width="330" x="60" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="dm-1" parent="dim-method" style="text;strokeColor=none;fillColor=#ECFDF5;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#065F46;" value="PK  method_key  INT" vertex="1">
+                    <mxGeometry height="28" width="330" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="dm-2" parent="dim-method" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    raw_method_code  VARCHAR(64)" vertex="1">
+                    <mxGeometry height="28" width="330" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="dm-3" parent="dim-method" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    method_name  VARCHAR(100)" vertex="1">
+                    <mxGeometry height="28" width="330" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="dm-4" parent="dim-method" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#047857;" value="    channel_group  VARCHAR(30)  (Cash|Card|E-Transfer|Mobile)" vertex="1">
+                    <mxGeometry height="28" width="330" y="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="dm-5" parent="dim-method" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    is_digital  BOOLEAN" vertex="1">
+                    <mxGeometry height="28" width="330" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="dim-country" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#059669;strokeColor=#065F46;fontColor=#FFFFFF;fontSize=13;" value="dim_country (SCD Type 2 History)" vertex="1">
+                    <mxGeometry height="228" width="330" x="60" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-1" parent="dim-country" style="text;strokeColor=none;fillColor=#ECFDF5;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#065F46;" value="PK  country_key  INT" vertex="1">
+                    <mxGeometry height="28" width="330" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-2" parent="dim-country" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    iso3_code  CHAR(3)" vertex="1">
+                    <mxGeometry height="28" width="330" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-3" parent="dim-country" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    country_name  VARCHAR(100)" vertex="1">
+                    <mxGeometry height="28" width="330" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-4" parent="dim-country" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" value="    region  VARCHAR(60)  |  income_group  VARCHAR(40)" vertex="1">
+                    <mxGeometry height="28" width="330" y="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-5" parent="dim-country" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    currency_code  CHAR(3)" vertex="1">
+                    <mxGeometry height="28" width="330" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-6" parent="dim-country" style="text;strokeColor=none;fillColor=#FEF9C3;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#713F12;" value="    effective_from DATE  |  effective_to DATE" vertex="1">
+                    <mxGeometry height="28" width="330" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="dc-7" parent="dim-country" style="text;strokeColor=none;fillColor=#FEF9C3;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#713F12;" value="    is_current  BOOLEAN" vertex="1">
+                    <mxGeometry height="28" width="330" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="dim-date" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#059669;strokeColor=#065F46;fontColor=#FFFFFF;fontSize=13;" value="dim_date" vertex="1">
+                    <mxGeometry height="172" width="320" x="1040" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="dd-1" parent="dim-date" style="text;strokeColor=none;fillColor=#ECFDF5;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#065F46;" value="PK  date_key  INT  (YYYYMMDD)" vertex="1">
+                    <mxGeometry height="28" width="320" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="dd-2" parent="dim-date" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    full_date  DATE" vertex="1">
+                    <mxGeometry height="28" width="320" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="dd-3" parent="dim-date" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    year  INT" vertex="1">
+                    <mxGeometry height="28" width="320" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="dd-4" parent="dim-date" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    quarter  INT  |  month  INT" vertex="1">
+                    <mxGeometry height="28" width="320" y="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="dd-5" parent="dim-date" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" value="    period_granularity  VARCHAR(20)  (Annual|Quarterly)" vertex="1">
+                    <mxGeometry height="28" width="320" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="dim-event" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#059669;strokeColor=#065F46;fontColor=#FFFFFF;fontSize=13;" value="dim_economic_event" vertex="1">
+                    <mxGeometry height="200" width="320" x="1040" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-1" parent="dim-event" style="text;strokeColor=none;fillColor=#ECFDF5;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#065F46;" value="PK  event_key  INT" vertex="1">
+                    <mxGeometry height="28" width="320" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-2" parent="dim-event" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    event_name  VARCHAR(120)  (e.g. COVID-19)" vertex="1">
+                    <mxGeometry height="28" width="320" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-3" parent="dim-event" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" value="    event_category  VARCHAR(50)  (Pandemic|Inflation)" vertex="1">
+                    <mxGeometry height="28" width="320" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-4" parent="dim-event" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    start_date  DATE  |  end_date  DATE" vertex="1">
+                    <mxGeometry height="28" width="320" y="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-5" parent="dim-event" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    cpi_inflation_rate  NUMERIC(6,2)" vertex="1">
+                    <mxGeometry height="28" width="320" y="144" as="geometry"/>
+                </mxCell>
+                <mxCell id="de-6" parent="dim-event" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;fontSize=12;fontColor=#1E293B;" value="    region_scope  VARCHAR(60)" vertex="1">
+                    <mxGeometry height="28" width="320" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="part-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11.5;fontStyle=1;" value="Yearly Table Partitions:  fact_payments_2018  |  fact_payments_2019  |  fact_payments_2020  |  ...  |  fact_payments_2025+" vertex="1">
+                    <mxGeometry height="40" width="510" x="455" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="views-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;fontColor=#581C87;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" value="Analytical SQL Summary Views (BI Consumption Layer)" vertex="1">
+                    <mxGeometry height="125" width="1300" x="60" y="795" as="geometry"/>
+                </mxCell>
+                <mxCell id="vw-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;fontColor=#1E293B;fontSize=11.5;" value="vw_cash_vs_digital_share&#xa;Calculates annual Cash vs. Digital&#xa;volume/value share &amp; replacement speed" vertex="1">
+                    <mxGeometry height="65" width="380" x="90" y="835" as="geometry"/>
+                </mxCell>
+                <mxCell id="vw-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;fontColor=#1E293B;fontSize=11.5;" value="vw_channel_growth_yoy&#xa;Ranks YoY % growth &amp; CAGR across&#xa;Cash, Card, Electronic Transfer &amp; Mobile" vertex="1">
+                    <mxGeometry height="65" width="380" x="520" y="835" as="geometry"/>
+                </mxCell>
+                <mxCell id="vw-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;fontColor=#1E293B;fontSize=11.5;" value="vw_economic_event_shifts&#xa;Compares payment channel shifts during&#xa;COVID-19 lockdowns &amp; inflation spikes" vertex="1">
+                    <mxGeometry height="65" width="380" x="950" y="835" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-method" edge="1" parent="1" source="dim-method" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;startArrow=ERone;endArrow=ERmany;fontSize=11;fontStyle=1;fontColor=#065F46;" target="fact-payments" value="1 : N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-country" edge="1" parent="1" source="dim-country" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;startArrow=ERone;endArrow=ERmany;fontSize=11;fontStyle=1;fontColor=#065F46;" target="fact-payments" value="1 : N">
+                    <mxGeometry relative="1" x="-0.0732" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="462.5" y="630"/>
+                            <mxPoint x="462.5" y="447"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-date" edge="1" parent="1" source="dim-date" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;startArrow=ERone;endArrow=ERmany;fontSize=11;fontStyle=1;fontColor=#065F46;" target="fact-payments" value="1 : N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-event" edge="1" parent="1" source="dim-event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;startArrow=ERone;endArrow=ERmany;fontSize=11;fontStyle=1;fontColor=#065F46;" target="fact-payments" value="1 : N">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-part" edge="1" parent="1" source="fact-payments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;dashed=1;endArrow=none;" target="part-note">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-views" edge="1" parent="1" source="part-note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#581C87;" target="views-group" value="Feeds SQL Views">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="page-airflow-dag" name="3. Airflow ETL DAG">
+        <mxGraphModel dx="2692" dy="1111" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="800" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="d-title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;" value="PayPulse — Apache Airflow Automated ETL DAG (paypulse_etl_dag)&#xa;Scheduled Execution Flow, Data Quality Gates, Retries &amp; Error Logging" vertex="1">
+                    <mxGeometry height="65" width="1480" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="dag-start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;" value="START&#xa;(Schedule: Monthly /&#xa;Manual Trigger)" vertex="1">
+                    <mxGeometry height="80" width="120" x="-20" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="grp-ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;dashed=1;fontColor=#312E81;fontSize=12;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" value="TaskGroup: raw_ingestion (Parallel)" vertex="1">
+                    <mxGeometry height="360" width="230" x="200" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-fed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;" value="ingest_fed_csv&#xa;(PythonOperator)&#xa;Download FRB CSVs" vertex="1">
+                    <mxGeometry height="75" width="190" x="220" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-wb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;" value="ingest_worldbank_api&#xa;(PythonOperator)&#xa;Pull World Bank JSON" vertex="1">
+                    <mxGeometry height="75" width="190" x="220" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-bis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;" value="ingest_bis_ecb_data&#xa;(PythonOperator)&#xa;Fetch BIS / ECB Files" vertex="1">
+                    <mxGeometry height="75" width="190" x="220" y="405" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-val-raw" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=2;fontColor=#713F12;fontSize=11;fontStyle=1;" value="validate_raw_files&#xa;(Data Quality Gate 1)&#xa;• Non-empty files&#xa;• Expected columns" vertex="1">
+                    <mxGeometry height="130" width="175" x="470" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-spark" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2;fontColor=#7C2D12;fontSize=11.5;fontStyle=1;" value="spark_clean_transform&#xa;(SparkSubmitOperator)&#xa;• Impute/drop nulls&#xa;• Remove invalid rows&#xa;• Map 4 channels&#xa;• Output Parquet" vertex="1">
+                    <mxGeometry height="130" width="195" x="685" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-dq-clean" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=2;fontColor=#713F12;fontSize=11;fontStyle=1;" value="dq_check_parquet&#xa;(Data Quality Gate 2)&#xa;• No null keys&#xa;• Valid 4 channels&#xa;• Row count &gt; 0" vertex="1">
+                    <mxGeometry height="130" width="175" x="920" y="275" as="geometry"/>
+                </mxCell>
+                <mxCell id="grp-load" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;dashed=1;fontColor=#1E3A8A;fontSize=12;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" value="TaskGroup: load_warehouse" vertex="1">
+                    <mxGeometry height="360" width="225" x="1135" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-load-dim" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;" value="load_dimensions&#xa;(Postgres / Python)&#xa;Upsert dims + SCD2" vertex="1">
+                    <mxGeometry height="75" width="185" x="1155" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-load-fact" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=11.5;" value="load_fact_payments&#xa;(Postgres / Spark)&#xa;Insert into Year Partitions" vertex="1">
+                    <mxGeometry height="75" width="185" x="1155" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-views" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.5;fontColor=#581C87;fontSize=11.5;" value="refresh_sql_views&#xa;(PostgresOperator)&#xa;Validate 3 BI Views" vertex="1">
+                    <mxGeometry height="75" width="185" x="1155" y="405" as="geometry"/>
+                </mxCell>
+                <mxCell id="dag-end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#065F46;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;" value="END&#xa;(Ready for&#xa;Power BI / Looker)" vertex="1">
+                    <mxGeometry height="80" width="120" x="1400" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="t-error" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#991B1B;fontSize=12;align=left;spacingLeft=16;" value="on_failure_callback: Error Logging &amp; Quarantine&#xa;• Log stack trace &amp; failed task metadata to Airflow logs / audit table&#xa;• Quarantine rejected/invalid rows to data/quarantine/&#xa;• Automatic Retries: retries=3, retry_delay=5 min" vertex="1">
+                    <mxGeometry height="105" width="625" x="470" y="575" as="geometry"/>
+                </mxCell>
+                <mxCell id="de1" edge="1" parent="1" source="dag-start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;" target="t-fed">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="40" y="290"/>
+                            <mxPoint x="315" y="290"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="de2" edge="1" parent="1" source="dag-start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;" target="t-wb">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="220" y="340"/>
+                            <mxPoint x="220" y="340"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="de3" edge="1" parent="1" source="dag-start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;" target="t-bis">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="40" y="390"/>
+                            <mxPoint x="315" y="390"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="de4" edge="1" parent="1" source="t-fed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="t-val-raw">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de5" edge="1" parent="1" source="t-wb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="t-val-raw">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="420" y="340"/>
+                            <mxPoint x="420" y="340"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="de6" edge="1" parent="1" source="t-bis" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;" target="t-val-raw">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de7" edge="1" parent="1" source="t-val-raw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#065F46;" target="t-spark" value="Pass">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de8" edge="1" parent="1" source="t-spark" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;" target="t-dq-clean">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de9" edge="1" parent="1" source="t-dq-clean" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#065F46;" target="t-load-dim" value="Pass">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de10" edge="1" parent="1" source="t-load-dim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" target="t-load-fact">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de11" edge="1" parent="1" source="t-load-fact" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" target="t-views">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="de12" edge="1" parent="1" source="t-views" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" target="dag-end">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="df1" edge="1" parent="1" source="t-val-raw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#991B1B;" target="t-error" value="Fail">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="df2" edge="1" parent="1" source="t-dq-clean" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#991B1B;" target="t-error" value="Fail">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

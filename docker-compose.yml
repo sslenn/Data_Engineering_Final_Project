@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: paypulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paypulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paypulse_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-paypulse_dw}
+      AIRFLOW_DB: ${AIRFLOW_DB:-airflow_meta}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/00_init_airflow_db.sql:/docker-entrypoint-initdb.d/00_init_airflow_db.sql:ro
+      - ./sql/01_ddl_schema.sql:/docker-entrypoint-initdb.d/01_ddl_schema.sql:ro
+      - ./sql/02_partitions.sql:/docker-entrypoint-initdb.d/02_partitions.sql:ro
+      - ./sql/04_audit_tables.sql:/docker-entrypoint-initdb.d/04_audit_tables.sql:ro
+      - ./sql/03_views.sql:/docker-entrypoint-initdb.d/03_views.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paypulse} -d ${POSTGRES_DB:-paypulse_dw}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paypulse-airflow
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "2"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-paypulse}:${POSTGRES_PASSWORD:-paypulse_dev_password}@postgres:5432/${AIRFLOW_DB:-airflow_meta}
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-admin}
+      # Warehouse connection env vars for Python/PySpark scripts
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-paypulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paypulse_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-paypulse_dw}
+      WORLDBANK_API_BASE: ${WORLDBANK_API_BASE:-https://api.worldbank.org/v2}
+      ECB_API_BASE: ${ECB_API_BASE:-https://data-api.ecb.europa.eu/service/data}
+      BIS_API_BASE: ${BIS_API_BASE:-https://stats.bis.org/api/v2/data}
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/project/src
+      - ./config:/opt/airflow/project/config
+      - ./data:/opt/airflow/project/data
+      - ./sql:/opt/airflow/project/sql
+      - ./logs:/opt/airflow/logs
+    command: standalone
+    mem_limit: 2560m
+
+volumes:
+  postgres_data:

@@ -1,0 +1,49 @@
+# Maps raw payment instrument codes/names from FRB & ECB/BIS
+# into PayPulse's 4 standardized channel groups.
+
+channels:
+  Cash:
+    is_digital: false
+    keywords:
+      - "cash"
+      - "atm"
+      - "currency"
+      - "notes"
+      - "coins"
+      - "cw"
+
+  Card:
+    is_digital: true
+    keywords:
+      - "card"
+      - "debit"
+      - "credit"
+      - "prepaid"
+      - "pos"
+      - "cp"
+
+  Electronic Transfer:
+    is_digital: true
+    keywords:
+      - "ach"
+      - "check"
+      - "cheque"
+      - "credit transfer"
+      - "direct debit"
+      - "wire"
+      - "sepa"
+      - "ct"
+      - "dd"
+      - "eft"
+
+  Mobile:
+    is_digital: true
+    keywords:
+      - "mobile"
+      - "e-money"
+      - "emoney"
+      - "digital wallet"
+      - "qr"
+      - "instant"
+      - "p2p"
+      - "em"

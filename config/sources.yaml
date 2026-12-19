@@ -1,0 +1,51 @@
+# PayPulse data source configuration (2 live APIs + 1 official Excel/CSV seed)
+
+worldbank:
+  base_url: "https://api.worldbank.org/v2"
+  format: "json"
+  per_page: 500
+  countries:
+    - "USA"
+    - "DEU"
+    - "FRA"
+    - "ITA"
+    - "ESP"
+    - "NLD"
+    - "GBR"
+    - "JPN"
+    - "KOR"
+    - "AUS"
+    - "CAN"
+    - "SGP"
+    - "KHM"
+  date_range: "2015:2025"
+  indicators:
+    cpi_inflation: "FP.CPI.TOTL.ZG"
+    gdp_current_usd: "NY.GDP.MKTP.CD"
+
+bis:
+  base_url: "https://stats.bis.org/api/v2/data/dataflow/BIS"
+  cashless_flow: "WS_CPMI_CASHLESS"
+  fx_flow: "WS_XRU"
+  flow_version: "1.0"
+  countries_iso2:
+    - "US"
+    - "DE"
+    - "FR"
+    - "IT"
+    - "ES"
+    - "NL"
+    - "GB"
+    - "JP"
+    - "KR"
+    - "AU"
+    - "CA"
+    - "SG"
+  start_period: "2015"
+  end_period: "2025"
+
+frb_excel:
+  seed_dir: "data/seed"
+  idr_filename: "FRPS_CY2024_IDR_data.xlsx"
+  npips_filename: "FRPS_NPIPS_CY2024_DDR_Tables.xlsx"
+  source_name: "FRB"
