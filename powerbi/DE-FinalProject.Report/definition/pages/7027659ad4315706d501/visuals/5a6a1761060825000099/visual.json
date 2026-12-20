@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "5a6a1761060825000099",
   "position": {
-    "x": 1434,
-    "y": 144,
+    "x": 1433.3333333333335,
+    "y": 143.33333333333334,
     "z": 200,
-    "height": 144,
-    "width": 438,
+    "height": 145,
+    "width": 438.33333333333337,
     "tabOrder": 200
   },
   "visual": {
@@ -34,7 +34,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "accentBar": [
         {
@@ -377,6 +376,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
