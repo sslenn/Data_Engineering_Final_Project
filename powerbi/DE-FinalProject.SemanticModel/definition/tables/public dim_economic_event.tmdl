@@ -1,0 +1,82 @@
+table 'public dim_economic_event'
+	lineageTag: 65d06366-26c1-40e7-b7af-ef188801e5d9
+
+	column event_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a6807012-ce76-4ec2-a146-be087b61030e
+		summarizeBy: none
+		sourceColumn: event_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: 0478d9dd-297d-488d-a6e4-c1da2853b26e
+		summarizeBy: none
+		sourceColumn: event_name
+		sortByColumn: start_date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_category
+		dataType: string
+		lineageTag: cc9fc4d8-ed46-4764-8c58-5a6bddb49109
+		summarizeBy: none
+		sourceColumn: event_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 56fe04bb-8da1-42f0-b632-ed2873d32b47
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 28db8d4b-03af-43cf-9f4e-af95336e89fb
+			defaultHierarchy: LocalDateTable_f6a2ae87-f861-4f5e-9f40-25f4d0c5b031.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c5e8192-3b17-4b06-b062-5ae2f66deb71
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 96711041-769b-47ae-acf2-46b120854365
+			defaultHierarchy: LocalDateTable_1ace36fa-a101-4be7-95f8-d4ef7ea1e265.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column region_scope
+		dataType: string
+		lineageTag: aca1fb4b-4f98-4d0d-8250-3caa68aa196c
+		summarizeBy: none
+		sourceColumn: region_scope
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_economic_event' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_dim_economic_event = Source{[Schema="public",Item="dim_economic_event"]}[Data]
+				in
+				    public_dim_economic_event
+
+	annotation PBI_ResultType = Table
+

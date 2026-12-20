@@ -1,0 +1,71 @@
+relationship 580f18e7-a7b5-44ce-9109-464fa76291ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public dim_date'.full_date
+	toColumn: LocalDateTable_58c0d943-a07f-43fb-8efc-594a547ee34c.Date
+
+relationship 9a5a4f9b-60ba-4701-8465-e08e73fcb6ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public dim_country'.effective_from
+	toColumn: LocalDateTable_9e5376f5-98fd-484a-9441-2b7589e0d07e.Date
+
+relationship 8682146d-9f67-4aff-be84-d318d4da333f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public dim_country'.effective_to
+	toColumn: LocalDateTable_d1098e8b-98b2-45a8-bb08-df4256cd28c2.Date
+
+relationship 28db8d4b-03af-43cf-9f4e-af95336e89fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public dim_economic_event'.start_date
+	toColumn: LocalDateTable_f6a2ae87-f861-4f5e-9f40-25f4d0c5b031.Date
+
+relationship 96711041-769b-47ae-acf2-46b120854365
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public dim_economic_event'.end_date
+	toColumn: LocalDateTable_1ace36fa-a101-4be7-95f8-d4ef7ea1e265.Date
+
+relationship abf6754e-4252-45f5-af3e-4de3151a2431
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public fact_payments'.loaded_at
+	toColumn: LocalDateTable_b692a96e-7415-41e2-bfdb-e7f37a1bb604.Date
+
+relationship e816980a-c48a-4a86-9b97-8aa50a26c7b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public fact_country_indicators'.loaded_at
+	toColumn: LocalDateTable_ae1bccec-6182-4a19-8828-6c2b5b5ee864.Date
+
+relationship b2d05ad7-cf54-429e-85ab-09206ac78be0
+	fromColumn: 'public fact_payments'.date_key
+	toColumn: 'public dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship b2aad125-7d42-4d7a-a3de-30d266208129
+	fromColumn: 'public fact_payments'.country_key
+	toColumn: 'public dim_country'.country_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 96b86be8-9bf0-49bc-91b1-bea2cdefc66a
+	fromColumn: 'public fact_payments'.event_key
+	toColumn: 'public dim_economic_event'.event_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship c5327c28-d6a3-4298-9ec5-6e37b9234fc6
+	fromColumn: 'public fact_payments'.method_key
+	toColumn: 'public dim_payment_method'.method_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 50bce538-c92b-43c5-9dd0-530ff75791c1
+	fromColumn: 'public fact_country_indicators'.date_key
+	toColumn: 'public dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5d76e6b3-4e58-4939-a7ab-ae478f290425
+	fromColumn: 'public fact_country_indicators'.country_key
+	toColumn: 'public dim_country'.country_key
+
+	annotation PBI_IsFromSource = FS
+

@@ -1,0 +1,74 @@
+table 'public dim_date'
+	lineageTag: 95790926-7325-4886-bbe1-a920e4be4541
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b07bfa8f-a3e9-4a47-a040-b88093ff1d81
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1106eced-8623-4804-8644-77641c7cee19
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 580f18e7-a7b5-44ce-9109-464fa76291ea
+			defaultHierarchy: LocalDateTable_58c0d943-a07f-43fb-8efc-594a547ee34c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e59ccc3d-ce63-43d7-8be4-7461ebc8cac1
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 352d81c8-a263-4bfa-9ce9-75954a16b069
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: fd02c926-813e-4147-b1d7-638b223d0194
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column period_granularity
+		dataType: string
+		lineageTag: 9267a0fc-d6e1-45ca-9df0-3a5e8c2c66c3
+		summarizeBy: none
+		sourceColumn: period_granularity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_dim_date = Source{[Schema="public",Item="dim_date"]}[Data]
+				in
+				    public_dim_date
+
+	annotation PBI_ResultType = Table
+

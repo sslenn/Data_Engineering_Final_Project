@@ -1,0 +1,92 @@
+table 'public fact_country_indicators'
+	lineageTag: 2615c1cf-6523-4353-a207-dcbd4e688dd0
+
+	column indicator_fact_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aad2bf6-176b-41de-bb7b-1fc92fef8b8a
+		summarizeBy: sum
+		sourceColumn: indicator_fact_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a0eca4-5c99-40e2-9066-525f9e511a1a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e3dac7bd-99d6-46a6-8560-4b0ee590fc6f
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d850512-0807-4cdb-b5ab-98e56d1581fa
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column cpi_inflation_rate
+		dataType: double
+		lineageTag: fabc09db-b8ac-4fb1-9dd1-fe0d15fb2296
+		summarizeBy: sum
+		sourceColumn: cpi_inflation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gdp_current_usd
+		dataType: double
+		lineageTag: 40a8ba79-9ef7-4e15-9fea-6b79f316760f
+		summarizeBy: sum
+		sourceColumn: gdp_current_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_name
+		dataType: string
+		lineageTag: b9750cb4-bca2-4693-b68b-549cc4c6cbba
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 32b6d352-2f8e-4b69-b9ea-26c76b2f09de
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: e816980a-c48a-4a86-9b97-8aa50a26c7b1
+			defaultHierarchy: LocalDateTable_ae1bccec-6182-4a19-8828-6c2b5b5ee864.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public fact_country_indicators' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_fact_country_indicators = Source{[Schema="public",Item="fact_country_indicators"]}[Data]
+				in
+				    public_fact_country_indicators
+
+	annotation PBI_ResultType = Table
+

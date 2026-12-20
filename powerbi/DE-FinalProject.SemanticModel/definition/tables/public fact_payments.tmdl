@@ -1,0 +1,192 @@
+table 'public fact_payments'
+	lineageTag: f597ad21-fb82-4fe7-9c17-d7018b0145c7
+
+	measure 'Total Volume' = SUM('public fact_payments'[transaction_volume])
+		lineageTag: 6f7a26d5-336d-434e-a1cd-f59e6b224241
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Value USD' = SUM('public fact_payments'[transaction_value_usd])
+		lineageTag: b6d0c510-248a-442f-b085-7ccda8658bd9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cash Volume' = ```
+			
+			    CALCULATE(
+			        [Total Volume],
+			        'public dim_payment_method'[is_digital] = FALSE()
+			    )
+			```
+		lineageTag: 0ead9e70-aef3-4b41-9f2c-c3c815fae2ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Digital Volume' = ```
+			
+			    CALCULATE(
+			        [Total Volume],
+			        'public dim_payment_method'[is_digital] = TRUE()
+			    )
+			```
+		lineageTag: cb908540-f847-47c1-9e7a-cc3feb4d259c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cash Share %' = ```
+			
+			    DIVIDE([Cash Volume], [Total Volume], 0)
+			```
+		lineageTag: 08bc3b11-5e22-4bef-b6e7-ad833e16350c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Year Volume' = ```
+			
+			    CALCULATE(
+			        [Total Volume],
+			        FILTER(
+			            ALL('public dim_date'),
+			            'public dim_date'[year] = MAX('public dim_date'[year]) - 1
+			        )
+			    )
+			```
+		lineageTag: dd78caa9-2fc9-4464-a67b-d42e0e6f5ecf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Volume Growth %' = ```
+			
+			    DIVIDE([Total Volume] - [Prev Year Volume], [Prev Year Volume], BLANK())
+			```
+		lineageTag: 7fc37cbc-715a-4522-ac28-272b403e73d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg CPI Inflation %' = AVERAGE('public fact_country_indicators'[cpi_inflation_rate]) / 100
+		formatString: 0.0
+		lineageTag: 13fe3680-bee9-403e-bfde-cbef973b5a44
+
+	measure 'Digital Share %' =
+			
+			DIVIDE([Digital Volume], [Total Volume], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 641be950-7ca4-40e2-9489-161998e735eb
+
+	column payment_fact_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2283b71f-a23b-4b8e-aa4c-7328c457a8bf
+		summarizeBy: sum
+		sourceColumn: payment_fact_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f89c1c1-0b02-47cd-9dde-e23fabc0217b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ef0478d-5ca8-44a1-b6b1-9a4f528dfb7c
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e19203-4663-48f8-923a-931f741fbe35
+		summarizeBy: none
+		sourceColumn: method_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7df8ffec-5f86-47ff-a1c5-129ae4e991e0
+		summarizeBy: none
+		sourceColumn: event_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 20bfdca0-38b0-4326-9a39-c1fd60e12a34
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column transaction_volume
+		dataType: double
+		lineageTag: 43c9c86a-870c-4a39-8046-a792aa66eb7c
+		summarizeBy: sum
+		sourceColumn: transaction_volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transaction_value_usd
+		dataType: double
+		lineageTag: 3e4cf529-4e9a-4287-a865-54a09282e5da
+		summarizeBy: sum
+		sourceColumn: transaction_value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column channel_share_pct
+		dataType: double
+		lineageTag: 422ca1f2-cf41-408b-bf6a-7b16f1f2575f
+		summarizeBy: sum
+		sourceColumn: channel_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_name
+		dataType: string
+		lineageTag: 78fcae50-bca2-42f1-a655-e368e24b73f4
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fd94e7ed-c587-4a42-b444-c19da6ce3a3d
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: abf6754e-4252-45f5-af3e-4de3151a2431
+			defaultHierarchy: LocalDateTable_b692a96e-7415-41e2-bfdb-e7f37a1bb604.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public fact_payments' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_fact_payments = Source{[Schema="public",Item="fact_payments"]}[Data]
+				in
+				    public_fact_payments
+
+	annotation PBI_ResultType = Table
+

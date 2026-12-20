@@ -1,0 +1,62 @@
+table 'public dim_payment_method'
+	lineageTag: 8dbf829c-62df-4396-970c-e4e805570c19
+
+	column method_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2061d0db-395a-4a86-8a6f-cb5fc130b562
+		summarizeBy: none
+		sourceColumn: method_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_method_code
+		dataType: string
+		lineageTag: 09a05445-2890-4bb4-9392-eb1a3cbb877f
+		summarizeBy: none
+		sourceColumn: raw_method_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_name
+		dataType: string
+		lineageTag: f0f2139e-5af9-4283-b765-ea8ce30fe000
+		summarizeBy: none
+		sourceColumn: method_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_group
+		dataType: string
+		lineageTag: cc370ea9-2ae8-4b7d-b745-f538971c9a0c
+		summarizeBy: none
+		sourceColumn: channel_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_digital
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0f6e0878-21b7-47ae-bdaa-0b045ecfd70f
+		summarizeBy: none
+		sourceColumn: is_digital
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Type' = IF('public dim_payment_method'[is_digital], "Digital", "Cash")
+		lineageTag: 28f5d1ee-a072-4e2c-ba10-2308f3b0554c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_payment_method' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_dim_payment_method = Source{[Schema="public",Item="dim_payment_method"]}[Data]
+				in
+				    public_dim_payment_method
+
+	annotation PBI_ResultType = Table
+

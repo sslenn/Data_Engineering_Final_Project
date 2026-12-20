@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 625.4764551672173,
+            "y": 0
+          },
+          "nodeIndex": "public dim_country",
+          "nodeLineageTag": "f1f7508a-fb61-4d8b-8ccf-56d598da99ad",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 618.379801844991,
+            "y": 470.4147504156482
+          },
+          "nodeIndex": "public dim_date",
+          "nodeLineageTag": "95790926-7325-4886-bbe1-a920e4be4541",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 447.781443231019
+          },
+          "nodeIndex": "public dim_economic_event",
+          "nodeLineageTag": "65d06366-26c1-40e7-b7af-ef188801e5d9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 50.005511298994179,
+            "y": -50
+          },
+          "nodeIndex": "public dim_payment_method",
+          "nodeLineageTag": "8dbf829c-62df-4396-970c-e4e805570c19",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 902.56579340610722,
+            "y": 198.92598784350727
+          },
+          "nodeIndex": "public fact_country_indicators",
+          "nodeLineageTag": "2615c1cf-6523-4353-a207-dcbd4e688dd0",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 334.17902081949921,
+            "y": 182.71022874969412
+          },
+          "nodeIndex": "public fact_payments",
+          "nodeLineageTag": "f597ad21-fb82-4fe7-9c17-d7018b0145c7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377791,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

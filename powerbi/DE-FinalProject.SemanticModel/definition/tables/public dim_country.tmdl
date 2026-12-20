@@ -1,0 +1,104 @@
+table 'public dim_country'
+	lineageTag: f1f7508a-fb61-4d8b-8ccf-56d598da99ad
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d03163ea-dec2-4243-ab4d-cf157e145423
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso3_code
+		dataType: string
+		lineageTag: 3a2c6b42-9a9d-4bae-87a5-b213ad648b08
+		summarizeBy: none
+		sourceColumn: iso3_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: be5fec91-e717-4e81-b07a-05e23c98cd5e
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 34088f12-4b94-42e2-b2ab-33d9993d9caf
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_group
+		dataType: string
+		lineageTag: 757c031a-f136-4035-8155-92cb02ea84fd
+		summarizeBy: none
+		sourceColumn: income_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: a84776bc-f16c-4242-9ab7-96f8730bf689
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_from
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a46d741d-0af0-4f67-8f0a-3bf15f10005d
+		summarizeBy: none
+		sourceColumn: effective_from
+
+		variation Variation
+			isDefault
+			relationship: 9a5a4f9b-60ba-4701-8465-e08e73fcb6ae
+			defaultHierarchy: LocalDateTable_9e5376f5-98fd-484a-9441-2b7589e0d07e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_to
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce0f5883-5e6b-4755-b07d-4ae07e28ff4e
+		summarizeBy: none
+		sourceColumn: effective_to
+
+		variation Variation
+			isDefault
+			relationship: 8682146d-9f67-4aff-be84-d318d4da333f
+			defaultHierarchy: LocalDateTable_d1098e8b-98b2-45a8-bb08-df4256cd28c2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c44ef4a2-9eac-40dc-bd7f-e2e8786074da
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_country' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "paypulse_dw"),
+				    public_dim_country = Source{[Schema="public",Item="dim_country"]}[Data]
+				in
+				    public_dim_country
+
+	annotation PBI_ResultType = Table
+
