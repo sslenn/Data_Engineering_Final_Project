@@ -90,17 +90,18 @@ Format `Digital Share %`, `Cash Share %`, and `YoY Volume Growth %` as **Percent
 ## 4. Recommended Dashboard Layout (3 Pages)
 
 1. **Page 1 — Q1: Cash vs. Digital Share**
+
    - **KPI Cards:** `Total Volume`, `Total Value USD`, `Digital Share %`, `Cash Share %`
    - **100% Stacked Column / Area Chart:** `dim_date[year]` vs. `Total Volume` (legend: `dim_payment_method[is_digital]`)
    - **Table / Bar Chart:** `dim_country[country_name]` vs. `Digital Share %`
    - **Slicers:** `fact_payments[source_name]`, `dim_country[region]`, `dim_date[year]`
-
 2. **Page 2 — Q2: Fastest-Growing Channels**
+
    - **Line Chart:** `dim_date[year]` vs. `YoY Volume Growth %` (legend: `dim_payment_method[channel_group]`)
    - **Clustered Bar Chart:** `dim_payment_method[channel_group]` vs. `Total Volume` & `Total Value USD`
    - **Matrix:** `dim_country[country_name]` × `dim_payment_method[channel_group]` showing `YoY Volume Growth %`
-
 3. **Page 3 — Q3: Economic Event Shifts & Inflation**
+
    - **Combo Chart (Line + Clustered Column):** `dim_date[year]` — columns: `Digital Share %`, line: `Avg CPI Inflation %`
    - **Grouped Column Chart:** `dim_economic_event[event_name]` vs. `Total Volume` (legend: `dim_payment_method[channel_group]`)
    - **Slicer:** `dim_country[country_name]` (try `USA`, `DEU`, `FRA`, `JPN`, `GBR`)
