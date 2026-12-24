@@ -6,8 +6,8 @@ An automated **Batch ETL Pipeline** and **PostgreSQL Star / Constellation Schema
 
 | Deliverable | Link |
 | :--- | :--- |
-| **Presentation slides** (8 slides, speaker notes included) | [PayPulse-Presentation.pptx](./PayPulse-Presentation.pptx) *(replace with Google Slides link once uploaded)* |
-| **Speaker scripts** (7 slides, 1 slide per speaker + Q&A cheat sheet) | [PayPulse-Speaker-Scripts.pptx](./PayPulse-Speaker-Scripts.pptx) *(replace with Google Slides link once uploaded)* |
+| **Presentation slides** (8 slides, speaker notes included) | [PayPulse-Presentation.pptx]([./PayPulse-Presentation.pptx](https://docs.google.com/presentation/d/1QjHjUso6txE0FhXf_vSTmcOT44rnb3aJ/edit?usp=sharing&ouid=109025293486350846967&rtpof=true&sd=true)) *(replace with Google Slides link once uploaded)* |
+| **Speaker scripts** (7 slides, 1 slide per speaker + Q&A cheat sheet) | [PayPulse-Speaker-Scripts.pptx]([./PayPulse-Speaker-Scripts.pptx](https://docs.google.cohttps)) *(replace with Google Slides link once uploaded)* |
 | **Architecture diagram** (Draw.io — System Architecture, Star Schema, Airflow DAG) | [docs/paypulse-architecture.drawio](./docs/paypulse-architecture.drawio) |
 | **Project proposal** (PDF) | [docs/PayPulse-Proposal (2).pdf](./docs/PayPulse-Proposal%20(2).pdf) |
 
