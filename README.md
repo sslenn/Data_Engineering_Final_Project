@@ -2,6 +2,15 @@
 
 An automated **Batch ETL Pipeline** and **PostgreSQL Star / Constellation Schema Data Warehouse** that collects public payment and macroeconomic data (**2 live APIs + 1 official Excel release**), cleans and standardizes it with **PySpark**, orchestrates everything with **Apache Airflow**, and powers **Power BI**.
 
+## Report and slides
+
+| Deliverable | Link |
+| :--- | :--- |
+| **Presentation slides** (8 slides, speaker notes included) | [PayPulse-Presentation.pptx](./PayPulse-Presentation.pptx) *(replace with Google Slides link once uploaded)* |
+| **Speaker scripts** (7 slides, 1 slide per speaker + Q&A cheat sheet) | [PayPulse-Speaker-Scripts.pptx](./PayPulse-Speaker-Scripts.pptx) *(replace with Google Slides link once uploaded)* |
+| **Architecture diagram** (Draw.io — System Architecture, Star Schema, Airflow DAG) | [docs/paypulse-architecture.drawio](./docs/paypulse-architecture.drawio) |
+| **Project proposal** (PDF) | [docs/PayPulse-Proposal (2).pdf](./docs/PayPulse-Proposal%20(2).pdf) |
+
 ## Verified Data Sources
 
 1. **World Bank Macro API** (`downloadformat=csv` bulk API + JSON country metadata) — **13** countries, **143** CPI inflation & GDP rows (`2015–2025`).
