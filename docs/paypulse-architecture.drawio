@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="page-architecture" name="1. System Architecture">
-        <mxGraphModel dx="1558" dy="3310" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1780" math="0" shadow="0">
+        <mxGraphModel dx="1858" dy="3582" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1780" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -168,7 +168,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="page-star-schema" name="2. Star Schema (PostgreSQL)">
-        <mxGraphModel dx="1475" dy="1448" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+        <mxGraphModel dx="1493" dy="2408" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -327,11 +327,14 @@
                 <mxCell id="rel-views" edge="1" parent="1" source="part-note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#581C87;" target="views-group" value="Feeds SQL Views">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
+                <mxCell id="S7iZrSsbJoCWZws0ieTv-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="y&amp;nbsp;" vertex="1">
+                    <mxGeometry height="30" width="60" x="720" y="-730" as="geometry"/>
+                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="page-airflow-dag" name="3. Airflow ETL DAG">
-        <mxGraphModel dx="2692" dy="1111" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="800" math="0" shadow="0">
+        <mxGraphModel dx="3168" dy="1560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="800" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
